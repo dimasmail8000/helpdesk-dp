@@ -1,0 +1,1 @@
+import Image from 'next/image'; export function Logo(){return <div className="flex items-center gap-2"><Image src="/logo-helpdesk-dp.jpg" alt="Helpdesk D.P" width={44} height={44} className="rounded-xl" priority unoptimized/><span className="font-bold text-lg">Helpdesk D.P</span></div>}

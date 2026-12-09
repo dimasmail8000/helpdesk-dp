@@ -1,0 +1,1 @@
+export default function loader({src,width,quality}:{src:string;width:number;quality?:number}) { const separator=src.includes('?')?'&':'?'; return `${src}${separator}width=${width}&quality=${quality||75}` }

@@ -1,0 +1,2 @@
+'use server'; import {getPayload} from 'payload'; import config from '@payload-config'; import {requireUser} from '@/lib/session'; import {revalidatePath} from 'next/cache';
+export async function updateName(form:FormData){const user:any=await requireUser();const name=String(form.get('name')||'').trim();if(name.length<2||name.length>80)throw new Error('Nama harus 2–80 karakter');const payload=await getPayload({config});await payload.update({collection:'users',id:user.id,data:{name},overrideAccess:false,req:{user} as any});revalidatePath('/profile')}

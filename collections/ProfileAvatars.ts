@@ -1,0 +1,2 @@
+import type { CollectionConfig } from 'payload'
+export const ProfileAvatars:CollectionConfig={slug:'profile-avatars',upload:{mimeTypes:['image/jpeg','image/png','image/webp'],staticDir:'media'},access:{read:()=>true,create:({req})=>Boolean(req.user),update:({req})=>({owner:{equals:req.user?.id}}),delete:({req})=>({owner:{equals:req.user?.id}})},fields:[{name:'owner',type:'relationship',relationTo:'users',required:true,admin:{readOnly:true}},{name:'alt',type:'text'}],hooks:{beforeChange:[({data,req})=>{if(!data.owner)data.owner=req.user?.id;return data}]}}

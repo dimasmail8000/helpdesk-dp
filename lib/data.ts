@@ -1,0 +1,3 @@
+import {getPayload} from 'payload'; import config from '@payload-config';
+export async function ticketsFor(user:any,page=1,limit=20){const payload=await getPayload({config});return payload.find({collection:'tickets',sort:'-createdAt',page,limit,depth:user?.role==='admin'?1:0,overrideAccess:false,req:{user} as any})}
+export async function stats(user:any){const payload=await getPayload({config});const base={collection:'tickets' as const,overrideAccess:false,req:{user} as any};const [total,open,waiting,done]=await Promise.all([payload.count(base),...['open','waiting-user','resolved'].map(status=>payload.count({...base,where:{status:{equals:status}}}))]);return {total:total.totalDocs,open:open.totalDocs,waiting:waiting.totalDocs,done:done.totalDocs}}
